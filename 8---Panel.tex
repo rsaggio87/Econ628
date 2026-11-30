@@ -472,6 +472,162 @@ We went over point 1. Now we will examine topics related to point 2. Non-Linear 
 \end{frame}
 %%
 \section{Dynamic Panel Data}
+%%%% ---- begin time-series primer ----
+\begin{frame}{A Detour: Why Time Series?}
+\begin{itemize}
+\item From here on the models put \underline{lagged outcomes} on the right-hand side. We need a bit of time-series vocabulary first.
+\medskip
+\item Two very different stories make $y_{it}$ and $y_{it-k}$ correlated:
+\begin{itemize}
+\item a \emph{permanent} trait of the person, $\alpha_{i}$;
+\item a \emph{shock} today that is still felt tomorrow.
+\end{itemize}
+\medskip
+\item Telling the two apart is the whole game. The tool: \underline{how fast} the correlation dies out as the lag $k$ grows.
+\medskip
+\item Plan: drop the $i$ for a few slides, build the two canonical processes (MA(1) and AR(1)), then come back to panels.
+\end{itemize}
+\end{frame}
+%%
+\begin{frame}{One Series: Autocovariances}
+\begin{itemize}
+\item A single unit observed over time, $\{y_{t}\}_{t=1}^{T}$.
+\medskip
+\item The \underline{autocovariance at lag $k$}:
+\be
+\gamma_{t}(k) \equiv \Cov(y_{t},y_{t-k}),\qquad k=0,1,2,\hdots
+\ee
+so that $\gamma_{t}(0)=\Var(y_{t})$.
+\medskip
+\item Collect them: with $T$ periods the data deliver the $T\times T$ matrix $\Sigma$, $\Sigma_{ts}=\Cov(y_{t},y_{s})$, i.e. $T(T+1)/2$ distinct numbers.
+\medskip
+\pause
+\item A model of dynamics is useful here only if it \underline{restricts} $\Sigma$. Each of the processes below does so in a different, recognizable way.
+\end{itemize}
+\end{frame}
+%%
+\begin{frame}{Stationarity}
+\begin{itemize}
+\item $\{y_{t}\}$ is \underline{weakly stationary} if, for every $t$,
+\be
+\E[y_{t}]=\mu,\qquad \Var(y_{t})=\gamma(0)<\infty,\qquad \Cov(y_{t},y_{t-k})=\gamma(k)
+\ee
+\item In words: the first two moments do not depend on \emph{when} you look. Only the \underline{distance} $k$ between two dates matters, not the dates themselves.
+\medskip
+\pause
+\item Why we want it: $\Sigma$ collapses from $T(T+1)/2$ free numbers down to $T$, namely $\gamma(0),\gamma(1),\hdots,\gamma(T-1)$. Short panels become informative.
+\medskip
+\item \underline{Autocorrelation function} (ACF):
+\be
+\rho(k)\equiv\dfrac{\gamma(k)}{\gamma(0)},\qquad \rho(0)=1,\qquad\vert\rho(k)\vert\leq1
+\ee
+\item Everything that follows is about the \emph{shape} of $\rho(k)$.
+\end{itemize}
+\end{frame}
+%%
+\begin{frame}{First Building Block: the MA(1)}
+\begin{itemize}
+\item \underline{White noise}: $\varepsilon_{t}\sim_{iid}(0;\sigma^{2}_{\varepsilon})$, so $\Cov(\varepsilon_{t},\varepsilon_{s})=0$ for $t\neq s$. No memory whatsoever.
+\medskip
+\item \underline{Moving average of order one}: today's outcome is a weighted sum of today's and yesterday's shock,
+\be
+y_{t} = \varepsilon_{t} + \theta\varepsilon_{t-1}
+\ee
+\medskip
+\item $\E[y_{t}]=0$ for every $t$.
+\medskip
+\pause
+\item Read the equation as a statement about a \emph{shock}: $\varepsilon_{t}$ shows up in $y_{t}$, shows up again in $y_{t+1}$, and \underline{never again}.
+\medskip
+\item That one sentence is the entire content of the model. Let us see what it does to $\gamma(k)$.
+\end{itemize}
+\end{frame}
+%%
+\begin{frame}[shrink=15]{MA(1): Computing the Autocovariances}
+\begin{itemize}
+\item Variance ($k=0$):
+\be
+\gamma(0)=\E\left[(\varepsilon_{t}+\theta\varepsilon_{t-1})^{2}\right]=\underbrace{\E[\varepsilon_{t}^{2}]}_{\sigma^{2}_{\varepsilon}}+2\theta\underbrace{\E[\varepsilon_{t}\varepsilon_{t-1}]}_{0}+\theta^{2}\underbrace{\E[\varepsilon^{2}_{t-1}]}_{\sigma^{2}_{\varepsilon}}=(1+\theta^{2})\sigma^{2}_{\varepsilon}
+\ee
+\item Lag 1 $\rightarrow$ the two expressions share the shock $\varepsilon_{t-1}$:
+\be
+\gamma(1)=\E\left[(\varepsilon_{t}+\theta\varepsilon_{t-1})(\varepsilon_{t-1}+\theta\varepsilon_{t-2})\right]=\theta\E[\varepsilon^{2}_{t-1}]=\theta\sigma^{2}_{\varepsilon}
+\ee
+\pause
+\item Lag $k\geq2$ $\rightarrow$ $y_{t}$ is built from $\{\varepsilon_{t},\varepsilon_{t-1}\}$ and $y_{t-k}$ from $\{\varepsilon_{t-k},\varepsilon_{t-k-1}\}$. \underline{No shock in common}, hence
+\be
+\gamma(k)=0\qquad\text{for every }k\geq2
+\ee
+\item Nothing above depends on $t$: an MA(1) is stationary for \emph{any} value of $\theta$.
+\end{itemize}
+\end{frame}
+%%
+\begin{frame}{MA(1): the Shock Dies Out}
+\begin{itemize}
+\item Dividing through by $\gamma(0)$:
+\be
+\rho(1)=\dfrac{\theta}{1+\theta^{2}},\qquad\qquad \rho(k)=0\quad\text{for }k\geq2
+\ee
+\medskip
+\item The ACF \underline{cuts off}: memory lasts exactly one period, then the shock is gone. Not small --- gone.
+\medskip
+\pause
+\item A sharp, testable implication: maximizing $\theta/(1+\theta^{2})$ over $\theta$ gives
+\be
+\vert\rho(1)\vert\leq\dfrac{1}{2}
+\ee
+\item So a series with first-order autocorrelation of, say, $0.8$ \underline{cannot} be an MA(1), whatever $\theta$ is. The data can reject the model.
+\end{itemize}
+\end{frame}
+%%
+\begin{frame}{Second Building Block: the AR(1)}
+\begin{itemize}
+\item \underline{Autoregression of order one}: today is a fraction of yesterday, plus a fresh shock,
+\be
+y_{t}=\phi y_{t-1}+\varepsilon_{t},\qquad \varepsilon_{t}\sim_{iid}(0;\sigma^{2}_{\varepsilon})
+\ee
+with $\varepsilon_{t}$ uncorrelated with $y_{t-1},y_{t-2},\hdots$
+\medskip
+\pause
+\item Stationarity is no longer free. Impose $\Var(y_{t})=\Var(y_{t-1})=\gamma(0)$ in the equation above:
+\be
+\gamma(0)=\phi^{2}\gamma(0)+\sigma^{2}_{\varepsilon}\qquad\Longrightarrow\qquad \gamma(0)=\dfrac{\sigma^{2}_{\varepsilon}}{1-\phi^{2}}
+\ee
+\item Positive and finite only if $\vert\phi\vert<1$ --- the familiar stationarity condition. (The MA(1), by contrast, was stationary for free.)
+\end{itemize}
+\end{frame}
+%%
+\begin{frame}[shrink=10]{AR(1): Computing the Autocovariances}
+\begin{itemize}
+\item Multiply $y_{t}=\phi y_{t-1}+\varepsilon_{t}$ by $y_{t-k}$ and take expectations, for $k\geq1$:
+\be
+\gamma(k)=\phi\,\gamma(k-1)+\underbrace{\Cov(\varepsilon_{t},y_{t-k})}_{=\,0\ \text{since }\varepsilon_{t}\ \text{is news}}=\phi\,\gamma(k-1)
+\ee
+\item A first-order recursion. Iterating down to $\gamma(0)$:
+\be
+\gamma(k)=\phi^{k}\gamma(0)=\phi^{k}\dfrac{\sigma^{2}_{\varepsilon}}{1-\phi^{2}},\qquad\qquad \rho(k)=\phi^{k}
+\ee
+\pause
+\item Now the shock \underline{never} dies out: $\rho(k)=\phi^{k}\neq0$ at every lag. It decays geometrically, but it is always there.
+\medskip
+\item Two limits worth remembering:
+\begin{itemize}
+\item $\phi=0$: white noise, $\rho(k)=0$ for all $k\geq1$.
+\item $\phi\rightarrow1$: $\rho(k)\rightarrow1$ for every $k$ --- correlation that does \emph{not} decay at all.
+\end{itemize}
+\end{itemize}
+\end{frame}
+%%
+\begin{frame}[plain]{Cut-Off versus Decay}
+\begin{center}
+\includegraphics[width=0.95\textwidth]{aux/acf_ma1_ar1}
+\end{center}
+\vspace{-0.25cm}
+\begin{itemize}
+\item {\small{}Same $\rho(1)$, yet never confusable: MA(1) has \underline{finite} memory, AR(1) \underline{infinite} memory.}
+\end{itemize}
+\end{frame}
+%%%% ---- end time-series primer ----
 \begin{frame}{Dynamics in Panel Data}
 \begin{itemize}
 \item Often interested in analyzing dynamics, e.g.  separate out permanent from transitory components in consumption decisions. 
@@ -498,9 +654,9 @@ where $\Var(\alpha_{i})=\sigma_{\alpha}^{2}$ and $\Var(v_{it})=\sigma^{2}_{v}$
 y_{it} = \alpha + v_{it}\qquad t=1,2 
 \ee
 \be
-v_{it} = \rho v_{it-1} + \varepsilon_{it}\qquad t=1,2 
+v_{it} = \phi v_{it-1} + \varepsilon_{it}\qquad t=1,2 
 \ee
-where $\vert \rho \vert<1$, $v_{it}\sim_{iid}(0;\sigma^{2}_{v})$; $\varepsilon_{it}\sim_{iid}(0;\sigma^{2}_{\varepsilon})$
+where $\vert \phi \vert<1$, $v_{it}\sim_{iid}(0;\sigma^{2}_{v})$; $\varepsilon_{it}\sim_{iid}(0;\sigma^{2}_{\varepsilon})$
 \pause
 \item Can we distinguish between the two models when $T=2$?
 \end{itemize}
