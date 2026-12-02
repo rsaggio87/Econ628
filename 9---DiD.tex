@@ -1,0 +1,395 @@
+\documentclass[notes=show]{beamer}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\AtBeginSubsection[
+  {\frame<beamer>{\frametitle{Outline}   
+    \tableofcontents[currentsection,currentsubsection]}}%
+]%
+{
+  \frame<beamer>{ 
+    \frametitle{Outline}   
+    \tableofcontents[currentsection,currentsubsection]}
+}
+\usepackage{ulem}
+\usepackage{pdflscape}
+\setbeamertemplate{caption}{\insertcaption}
+\usepackage{color,xcolor,ucs}
+\usepackage{beamerthemesplit}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{adjustbox}
+\usepackage{pdfpages} 
+\definecolor{mintgreen}{rgb}{0.6, 1.0, 0.6}
+\makeatletter
+\@addtoreset{subfigure}{framenumber}% subfigure counter resets every frame
+\makeatother
+\newcommand*{\Scale}[2][4]{\scalebox{#1}{$#2$}}%
+\newcommand*{\Resize}[2]{\resizebox{#1}{!}{$#2$}}%
+\usepackage{amsfonts}
+\usepackage{booktabs}
+\usepackage{color,soul}
+\usepackage{pdfpages}
+\setboolean{@twoside}{false}
+\usepackage{amsmath}
+\usepackage{pdflscape} 
+\usepackage{eurosym}
+\usepackage{amstext} % for \text
+\DeclareRobustCommand{\officialeuro}{%
+  \ifmmode\expandafter\text\fi
+  {\fontencoding{U}\fontfamily{eurosym}\selectfont e}}
+\usepackage[caption = false]{subfig}
+\usepackage{appendixnumberbeamer} 
+\usepackage{graphicx}
+\usepackage{mathpazo}
+\usepackage{hyperref}
+\usepackage{multimedia}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{subfig}
+\usepackage{verbatim}
+\usepackage{booktabs, multicol, multirow}
+\setcounter{MaxMatrixCols}{10}
+\input{Macros.tex}
+\AtBeginSection[]
+{
+  \begin{frame}[noframenumbering]
+    \frametitle{Outline for section \thesection}
+    \tableofcontents[currentsection]
+  \end{frame}
+}
+
+
+\usepackage{xcolor,soul}
+\renewcommand<>{\hl}[1]{\only#2{\beameroriginal{\hl}}{#1}}
+
+% https://tex.stackexchange.com/questions/41683/why-is-it-that-coloring-in-soul-in-beamer-is-not-visible
+\makeatletter
+\newcommand\SoulColor{%
+  \let\set@color\beamerorig@set@color
+  \let\reset@color\beamerorig@reset@color}
+\makeatother
+\SoulColor
+\AtBeginSection{\frame{\sectionpage}}
+
+\newsavebox\mybox
+\newenvironment{aquote}[1]
+  {\savebox\mybox{#1}\begin{quote}\openautoquote\hspace*{-.7ex}}
+  {\unskip\closeautoquote\vspace*{1mm}\signed{\usebox\mybox}\end{quote}}
+
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{Assumption}[theorem]{Assumption}
+\newenvironment{stepenumerate}{\begin{enumerate}[<+->]}{\end{enumerate}}
+\newenvironment{stepitemize}{\begin{itemize}[<+->]}{\end{itemize} }
+\newenvironment{stepenumeratewithalert}{\begin{enumerate}[<+-| alert@+>]}{\end{enumerate}}
+\newenvironment{stepitemizewithalert}{\begin{itemize}[<+-| alert@+>]}{\end{itemize} }
+\usetheme{Madrid}
+\makeatletter
+\setbeamertemplate{footline}
+{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertshortauthor~~\beamer@ifempty{\insertshortinstitute}{}{(\insertshortinstitute)}
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}
+%    \insertframenumber{} / \inserttotalframenumber\hspace*{2ex} % DELETED
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+\makeatother
+\usepackage{pdfpages}
+\begin{document}
+	\title[]{\large Difference in Differences and Event Studies
+	\vspace{0.5cm}
+	}
+	\author[Raffaele Saggio - Econ 628]{Raffaele Saggio}
+	\institute[]{UBC}
+	\date{\today \\
+}
+	\maketitle
+%%
+\begin{frame}[plain]{Difference in Differences}
+\centering
+\includegraphics[scale=0.3]{aux/john_snow.png}
+\end{frame}
+\begin{frame}[plain]{Difference in Differences}
+\centering
+\includegraphics[scale=0.3]{aux/snow}
+\end{frame}
+%%
+\begin{frame}[plain]{The origin of Difference in Differences}
+\begin{itemize}
+\item In 1855 London John Snow wanted to show that the cause of cholera was not due to air pollution (common belief at the time) but contaminated drinking water.
+\medskip
+\item JS collected data on districts served by two water companies Vauxhall (C) and Lambeth Company (T).
+\medskip
+\item In 1849 both (T,C) were obtaining water from the dirty Thames river in London.
+\medskip
+\item In 1852 T started collecting water from an area relatively free of sewage.
+\medskip
+\item Death rates in districts served by T felled sharply post 1852 \underline{relative} to those supplied by company C.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{aux/did_JS.png}
+    \label{fig:placeholder}
+\end{figure}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[plain]{Diff in diff: the basics}
+
+\[
+Y_{it}=\mu+\alpha D_{i}+\gamma P_{t}+\beta D_{i}P_{t}+\varepsilon_{it}
+\]
+
+\begin{itemize}
+\item $D_{i}$ - indicator for treatment group
+\item $P_{t}$ - indicator for ``post'' period
+\item Parameter of interest is:
+\begin{eqnarray*}
+\beta & = & \underbrace{\mathbb{E}\left[Y_{it}|D_{i}=1,P_{t}=1\right]-\mathbb{E}\left[Y_{it}|D_{i}=1,P_{t}=0\right]}_{\mbox{treatment change}}\\
+ &  & -\{\underbrace{\mathbb{E}\left[Y_{it}|D_{i}=0,P_{t}=1\right]-\mathbb{E}\left[Y_{it}|D_{i}=0,P_{t}=0\right]}_{\mbox{control change}}\}
+\end{eqnarray*}
+\end{itemize}
+
+\pause{}
+\begin{itemize}
+\item Easy to generalize to include exogenous controls $X_{it}$ 
+\item Equivalently, can reweight control group to have same $X_{it}$ dist
+as treatment (Abadie, 2005 RESTUD). 
+\begin{itemize}
+\item Stata implementation: \href{http://www.parisschoolofeconomics.eu/docs/houngbedji-kenneth/abadie-semiparametric-did-(houngbedji,-2015).pdf}{absdid}
+\end{itemize}
+\end{itemize}
+\end{frame}
+%%%
+
+\begin{frame}{Potential outcomes representation}
+
+Define $\overline{Y}_{gt}(d) \equiv E[ Y(d) \mid D_i{=}d, P_t{=}t ]$
+\begin{itemize}
+    \item DiD estimand from last slide written more parsimoniously:
+\end{itemize}
+
+\begin{align*}
+    \beta &= \overline{Y}_{11}(1) - \overline{Y}_{10}(0) - \Big(\overline{Y}_{01}(0) - \overline{Y}_{00}(0) \Big) \\ 
+     &= \underbrace{ \overline{Y}_{11}(1) - \overline{Y}_{11}(0)}_{ToT} + \underbrace{\overline{Y}_{11}(0) - \overline{Y}_{10}(0)}_{\text{\shortstack{ Counterfactual change in \\ outcomes for treated}}} - \underbrace{\Big(\overline{Y}_{01}(0) - \overline{Y}_{00}(0) \Big)}_{\text{\shortstack{Change in \\ outcomes for untreated}}} 
+\end{align*}
+
+Potential outcomes representation of parallel trends assumption: change in outcomes in treated place if treatment never happened would have been same as change in outcomes in control place
+
+
+    
+\end{frame}
+
+\begin{frame}{Davis (2004, AER)}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{aux/image.png}
+    \label{fig:placeholder}
+\end{figure}
+\end{frame}
+\begin{frame}{Cancer Cluster in  Churchill County, Nevada
+(pop. 23,982)}
+ \begin{itemize}
+            \item  16 cases of pediatric leukemia diagnosed (15 acute lymphocytic, 1 acute myelogenous) found in 1997 (0 before).
+            \item Expected rate is only 1 case every 5 years for a population of $\approx$24,000.
+            \item   CDC and Nevada Health Dept. found no common link (water, neighborhood, or occupational hazards).
+            \pause
+            \item What is the effect of this discovery on housing prices?
+            \medskip
+            \item Can be useful to derive the WTP to live in an high risk health zone. 
+            \medskip
+            \item Research Design: Difference in Differences
+        \end{itemize}
+
+
+
+\end{frame}
+%%%
+\begin{frame}[plain]{Davis (2004, AER)}
+
+Good controls ``wander with'' treated units prior to treatment
+
+\includegraphics[scale=0.4]{aux/DD2}
+\end{frame}
+
+\begin{frame}[plain]{Davis (2004, AER)}
+
+Good DIDs amount to compelling interrupted time series
+
+\includegraphics[scale=0.4]{aux/DD3}
+\end{frame}
+\begin{frame}{Table with Results}
+\begin{figure}
+        \centering
+        \includegraphics[width=1\linewidth]{aux/image22.png}
+        \caption{Enter Caption}
+        \label{fig:placeholder}
+    \end{figure}    
+\end{frame}
+%%
+\begin{frame}
+\frametitle{Parallel Trends}
+\begin{itemize}
+\item Key assumption: Outcomes must \textit{trend} in the same way in the absence of treatment. 
+\medskip
+\item It is ok, in principle, that levels are different (but plausible that very different levels have also very different trends). 
+\medskip
+\item Boils down to a CIA type of assumption: you can't fully prove it but can provide evidence in support of it (T and C were trending in the same way in the years leading up to the treatment). 
+\end{itemize}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[shrink=20]
+\frametitle{Gap Design / Continuous DiDs }
+\begin{itemize}
+\item Suppose you have a policy change that occurred in a given year $t^{*}$ (e.g. change in the national minimum wage)
+\medskip
+\item Reform is \underline{national} and occurred for everybody at time $t^{*}$:  Where to find control group? 
+\medskip
+\item Gap design: some units are systematically more affected by others from the policy change
+\medskip
+\begin{itemize}
+\item In the context of the minimum wage: $GAP_{i}\equiv$ fraction of workers being paid below the minimum wage in firm $i$ in the year prior to the change
+\end{itemize}
+\item Gap design specification will then be given by
+\medskip
+\be
+Y_{it} = \alpha_{i} + \gamma P_{t} + \beta(P_{t}\times GAP_{i}) + r_{it}
+\ee
+\item Compare \textit{changes} in outcomes between ``highly exposed" to ``low exposed" units. Parallel trends need to be invoked here as well. 
+\medskip
+\item Sometimes what is the ``Gap" variable is natural (e.g. minimum wage literature). Sometimes less so and might need a model! Alternatively, one can try machine learning (see Ellora Derenoncourt JMP for an example). 
+\end{itemize}
+\end{frame}
+%%%%%
+\begin{frame}[plain]{Event Studies}
+\begin{itemize}
+\item Many simplifications: 
+\medskip
+\begin{enumerate}
+\item All units treated at the same time.
+\medskip
+\item One common coefficient for post (what if treatment is dynamic?)
+\medskip
+\item Better use of information from the pre-event periods?
+\end{enumerate}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Event Studies}
+\begin{itemize}
+\item Let $t_{i}^{*}\in\left\{ 1,...,T\right\} $ give date a unit is treated
+\item Define ``event time'' dummies: 
+\[
+D_{it}^{k}=1\left\{ t=t_{i}^{*}+k\right\} 
+\]
+\item Even if all units are eventually treated, can ``pool" diffs in diffs
+together using parametric linear model
+\[
+Y_{it}=\alpha_{i}+\gamma_{t}+X_{it}'\phi+\sum_{k\in\mathcal{K}}\beta_{k}D_{it}^{k}+\varepsilon_{it}
+\]
+\item Typically choose two-sided distributed lag $\mathcal{K}=\left\{ \underline{k},...,-2,0,...,\bar{k}\right\} $
+where $\left(\underline{k},\bar{k}\right)$ are ``binned'' endpoints
+
+\begin{itemize}
+\item Here $\beta_{-1}$ is normalized to 0.
+\item Showing leads allows one to look for pre-trends
+\item Do we need never-treated units to run this regression?
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Jacobson, Lalonde, and Sullivan (1993, AER)}
+
+\pause
+The figure that launched 1,000 dissertations...
+
+\includegraphics[scale=0.35]{aux/jls_f2}
+\end{frame}
+
+\begin{frame}[plain]{McCrary (2007, AER)}
+
+Good practice to show histogram of event dates
+
+\includegraphics[scale=0.4]{aux/mccrary07_hist}
+\end{frame}
+
+\begin{frame}[plain]{McCrary (2007, AER)}
+
+\includegraphics[scale=0.45]{aux/mccrary07_ES}
+\begin{itemize}
+\item {\footnotesize{}Nailing pre-trends particularly important when effects
+are delayed}{\footnotesize\par}
+\item {\footnotesize{}Interact year effects to obtain richer counterfactual
+(approx to matching)}{\footnotesize\par}
+\end{itemize}
+\end{frame}
+%%%%%
+
+\begin{frame}[plain]{Event Studies extend nicely to Gap Designs}
+
+\centering
+\includegraphics[scale=0.4]{aux/attila1}
+\\ From Harasztosi and Linder (2018)
+\end{frame}
+\begin{frame}[plain]{Firm exposure lowers employment past minimum wage laws}
+\begin{center}
+\includegraphics[scale=0.45]{aux/attila2}
+\par\end{center}
+\be
+\dfrac{ y_{it}- y_{i,2000}}{ y_{i,2000}} = \gamma_{t} + \sum_{t=1997}^{2004}\beta_{t}Gap_{i} + X_{it}^{'}\gamma+r_{it}
+\ee
+\end{frame}
+\begin{frame}[plain]{Firm exposure increases wages and total labor costs}
+\begin{center}
+\includegraphics[scale=0.4]{aux/attila3}
+\par\end{center}
+\be
+\dfrac{ y_{it}- y_{i,2000}}{ y_{i,2000}} = \gamma_{t} + \sum_{t=1997}^{2004}\beta_{t}Gap_{i} + X_{it}^{'}\gamma+r_{it}
+\ee
+\end{frame}
+\begin{frame}[shrink=10]
+\frametitle{Event Study Implementation Tips/Issues}
+\begin{enumerate}
+\item Code the event study your-self (choose normalization, choose end points, create event study dummies).
+\medskip
+\item In choosing the end points the criteria should be to make the data as balanced as possible (otherwise effects at the end might be driven only by the small subset of ``early switchers").
+ \medskip
+ \item You are also allowed to estimate the full model without binning of the end points and then report only event study coefficients that are quasi-balanced.
+   \medskip
+   \item Typical to obtain a graph with an enormous dip at $k=0$ (see figure on next slide). 99 cases out of 100 that happens because you have not coded correctly the binned points (so that you are omitting multiple categories).
+\end{enumerate}
+\end{frame}
+%%%%%
+
+\begin{frame}[plain]{Make sure to code your event study dummies correctly}
+
+\centering
+\includegraphics[scale=0.4]{aux/goodman}
+\\ otherwise you might get graphs like this
+\end{frame}
+%%
+%%%%%
+\begin{frame}[shrink=10]
+\frametitle{Event Study Implementation Tips/Issues Continued}
+\begin{enumerate}
+\item Event studies compare changes in outcomes b/w units that will never be treated and units that eventually be treated. Always ask your-self what control group drives the effect (e.g re-estimate event study with only one set of control units). 
+\medskip
+\item Beware of individual specific linear time trends! These are by construction misspecified + they are estimated using also post-treatment time periods. If there are unit specific linear time trends just estimate those in pre-treatment time periods, see Gruber, Jensen and Kleven (2019) and 590 on how to handle pre-trends.
+  \medskip
+  \item Instead of allowing for individual specific time trends is a strategy that combines event studies with propensity score matching, see Goldschmidt and Schmieder (2017, QJE) for an example.
+    \medskip
+   \item Typical to obtain something in levels and something completely different in logs (after all ES are just linear models).
+    \medskip
+   \item New DiD literature will be discussed in 590. 
+\end{enumerate}
+\end{frame}
+%%
+\end{document}
