@@ -1,0 +1,195 @@
+%% Econ 628 -- in-class problem set: the covariance structure of log wages
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{longtable}
+\geometry{verbose,tmargin=1in,bmargin=1in,lmargin=1in,rmargin=1in}
+\setlength{\parskip}{\medskipamount}
+\setlength{\parindent}{0pt}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{xurl}
+\usepackage{amssymb}
+\usepackage{setspace}
+\onehalfspacing
+
+\newcommand{\E}{\mathbb{E}}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\vech}{vech}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\begin{document}
+\begin{center}
+{\Large{}The Covariance Structure of Log Wages}{\Large\par}
+\par\end{center}
+
+
+\bigskip{}
+
+Download the file ``veneto\_panel.csv'' from the \texttt{data} folder on the
+course website. These are Italian social security records for the region of
+Veneto. The file is a 25\% random sample of workers from a \emph{balanced}
+panel in which every worker is observed in each of the five years 1997--2001:
+166,939 workers, 834,695 person-year observations. The variables are a worker
+identifier (\texttt{id}), a year identifier (\texttt{year}), the log daily wage
+(\texttt{log\_dailywages}), a gender dummy (\texttt{female}) and age
+(\texttt{age}).
+
+\medskip{}
+
+\textbf{Before you start: construct residual wages.} For each year separately,
+regress the log daily wage on \texttt{female} and a cubic in \texttt{age}, and
+keep the residual. Call it $r_{it}$. Running the regression year by year also
+absorbs any common year effect, so $r_{it}$ has mean zero within each year. The
+rest of the problem set works with $r_{it}$, so that we are asking about the
+dispersion of wages \emph{among observationally similar workers}, and not about
+returns to age or the gender gap.
+
+Stack the five residuals of a worker into $r_{i}=\left(r_{i1},\dots,r_{iT}\right)'$
+with $T=5$, and define the $T\times T$ second moment matrix
+\begin{equation}
+\Sigma\equiv\E\left[r_{i}r_{i}'\right],\qquad\text{so that}\qquad\Sigma_{ts}=\Cov\left(r_{it},r_{is}\right).
+\label{eq:Sigma}
+\end{equation}
+Assume throughout that workers are an i.i.d. sample and that
+$\E[r_{it}^{4}]<\infty$.
+
+\begin{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\item (\textbf{The Covariance Structure and Stationarity})
+
+\medskip{}
+
+a) How many distinct elements does $\Sigma$ have? Reshape the data to wide
+format (one row per worker, one column per year) and compute $\Sigma$. Report
+it as a $5\times5$ table.
+
+\medskip{}
+
+b) Recall that a process is \emph{weakly} (or \emph{covariance})
+\emph{stationary} if $\E\left[r_{it}\right]$ does not depend on $t$ and
+$\Cov\left(r_{it},r_{i,t-k}\right)=\gamma\left(k\right)$ depends on $t$ and $k$
+only through the lag $k$. Show that the second condition restricts $\Sigma$ to
+be \emph{Toeplitz}, i.e. constant along each diagonal. How many free parameters
+does $\Sigma$ then have?
+
+\medskip{}
+
+c) Now look at the $\Sigma$ you computed in part (a). Read off the five
+variances, then the four lag-one covariances, then the three lag-two
+covariances, and so on. Does each band look constant? Describe the pattern in
+the diagonal of $\Sigma$ as $t$ runs from 1997 to 2001 and give an economic
+interpretation.
+
+\bigskip{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\item (\textbf{Person Effects or Genuine Dynamics?})
+
+What kind of process generates $r_{it}$? Consider two competing specifications.
+The first is the \emph{person effect} model,
+\begin{equation}
+\text{Model FE:}\qquad r_{it}=\alpha_{i}+v_{it},\qquad v_{it}\overset{iid}{\sim}\left(0,\sigma_{v}^{2}\right),\qquad\alpha_{i}\sim\left(0,\sigma_{\alpha}^{2}\right),\qquad\alpha_{i}\perp v_{is}\;\forall\left(i,s\right),
+\label{eq:FE}
+\end{equation}
+in which all persistence comes from a permanent, time-invariant component. The
+second is the \emph{autoregressive} model,
+\begin{equation}
+\text{Model AR:}\qquad r_{it}=\phi r_{i,t-1}+\varepsilon_{it},\qquad\left|\phi\right|<1,\qquad\varepsilon_{it}\overset{iid}{\sim}\left(0,\sigma_{\varepsilon}^{2}\right),
+\label{eq:AR}
+\end{equation}
+started from its stationary distribution, in which there is no permanent
+component and persistence arises because shocks die out slowly.
+
+\medskip{}
+
+a) For each model derive the autocovariance function $\gamma\left(k\right)$ and
+the autocorrelation function
+$\rho\left(k\right)=\gamma\left(k\right)/\gamma\left(0\right)$ for
+$k=0,\dots,4$. Show your steps, and verify that both models are covariance
+stationary, so both are consistent with the Toeplitz structure of part (1c).
+
+\medskip{}
+
+b) Show that in Model FE the autocorrelation function is \emph{flat} in $k$ for
+$k\geq1$, equal to the signal share
+$\lambda\equiv\sigma_{\alpha}^{2}/\left(\sigma_{\alpha}^{2}+\sigma_{v}^{2}\right)$,
+whereas in Model AR it decays geometrically, $\rho\left(k\right)=\phi^{k}$.
+Explain in one sentence, in terms of the shocks, why the shapes differ.
+
+\medskip{}
+
+c) Show that \emph{both} models reproduce the sample autocorrelation at lag one
+exactly, by setting $\lambda=\widehat{\rho}\left(1\right)$ in Model FE and
+$\phi=\widehat{\rho}\left(1\right)$ in Model AR. Conclude that
+$\widehat{\rho}\left(1\right)$ alone carries no information with which to tell
+the two apart: with $T=2$ the question cannot be answered. What is the smallest
+$T$ for which it can?
+
+\medskip{}
+
+d) Using the $\Sigma$ from part (1), compute $\widehat{\rho}\left(k\right)$ for
+$k=0,\dots,4$. In particular, average within each diagonal band,
+\[
+\widehat{\gamma}\left(k\right)=\frac{1}{T-k}\sum_{t=k+1}^{T}\widehat{\Sigma}_{t,t-k},
+\]
+and report both $\widehat{\gamma}\left(k\right)$ and $\widehat{\rho}\left(k\right)$.
+
+\medskip{}
+
+e) Make the key picture. On one set of axes plot against $k=0,\dots,4$ the
+autocorrelation function implied by Model FE, the one implied by Model AR (both
+calibrated as in part (c)), and the sample $\widehat{\rho}\left(k\right)$. By
+construction all three agree at $k=0$ and $k=1$, so everything at $k\geq2$ is
+informative. Which model seems to provide a more accurate description?
+
+\bigskip{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\item (\textbf{Minimum Distance Estimation of a Permanent--Transitory Model})
+
+Part (2) should have convinced you that neither extreme fits. We now estimate
+the model that nests both:
+\begin{equation}
+r_{it}=\alpha_{i}+v_{it},\qquad v_{it}=\phi v_{i,t-1}+\varepsilon_{it},\qquad\left|\phi\right|<1,
+\label{eq:full}
+\end{equation}
+with $\alpha_{i}\sim\left(0,\sigma_{\alpha}^{2}\right)$ a permanent person
+effect, $\varepsilon_{it}\overset{iid}{\sim}\left(0,\sigma_{\varepsilon}^{2}\right)$
+a transitory shock, $v_{i1}$ drawn from its stationary distribution, and
+$\alpha_{i}$ independent of all $\varepsilon_{is}$. Write
+$\sigma_{v}^{2}\equiv\Var\left(v_{it}\right)$ and collect the parameters in
+$\theta=\left(\sigma_{\alpha}^{2},\sigma_{v}^{2},\phi\right)'$.
+
+\medskip{}
+
+a) Derive the mapping from $\theta$ to $\Sigma$ in the minimum distance framework we have seen in class. How many moments do we have? How many parameters?
+\medskip{}
+
+b) Show that the $12$ overidentifying restrictions split into two groups: the
+$10$ restrictions of part (1c), which say that $\Sigma$ is Toeplitz, plus $2$
+further restrictions on the shape of
+$\left(\gamma\left(0\right),\dots,\gamma\left(4\right)\right)$. Given what you
+found in part (1c), what do you already expect the overidentification test to
+say?
+
+\medskip{}
+
+c) Set up the minimum distance estimator
+\[
+\widehat{\theta}=\argmin_{\theta}\;\left(\pi-f\left(\theta\right)\right)'W\left(\pi-f\left(\theta\right)\right),\qquad\pi\equiv\vech\left(\widehat{\Sigma}\right),
+\]
+where $f\left(\cdot\right)$ is the mapping you derived in the previous question and
+$W$ is a positive definite weight matrix. Compute $\widehat{\theta}$ assuming $W=I$.
+
+\medskip{}
+
+d) Re-estimate with the efficient weight matrix. Do the estimates move? Compute
+the overidentification test: does this model pass it? What do you conclude about
+the relative importance of the permanent versus the transitory component in
+driving the variability of wages?
+
+\end{enumerate}
+\end{document}
