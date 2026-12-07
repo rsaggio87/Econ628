@@ -174,9 +174,10 @@ as treatment (Abadie, 2005 RESTUD).
 
 Define $\overline{Y}_{gt}(d) \equiv E[ Y(d) \mid D_i{=}g, P_t{=}t ]$
 \begin{itemize}
-    \item DiD estimand from last slide written more parsimoniously:
+    \item What is our estimand/causal effect we are after?
+    \item What does the DiD regression from the previous slide identifies?
 \end{itemize}
-
+\pause
 \begin{align*}
     \beta &= \overline{Y}_{11}(1) - \overline{Y}_{10}(0) - \Big(\overline{Y}_{01}(0) - \overline{Y}_{00}(0) \Big) \\ 
      &= \underbrace{ \overline{Y}_{11}(1) - \overline{Y}_{11}(0)}_{ToT} + \underbrace{\overline{Y}_{11}(0) - \overline{Y}_{10}(0)}_{\text{\shortstack{ Counterfactual change in \\ outcomes for treated}}} - \underbrace{\Big(\overline{Y}_{01}(0) - \overline{Y}_{00}(0) \Big)}_{\text{\shortstack{Change in \\ outcomes for untreated}}} 
@@ -392,4 +393,44 @@ are delayed}{\footnotesize\par}
 \end{enumerate}
 \end{frame}
 %%
+
+%%%%% APPENDIX %%%%%
+\appendix
+\begin{frame}[shrink=15]
+\frametitle{Appendix: Synthetic Control (Abadie and Gardeazabal 2003)}
+\begin{itemize}
+\item One treated unit ($j=1$), $J$ untreated donors, treatment turns on at $T_{0}$. With a single treated unit there is nothing to average over: the design question becomes \underline{which} controls enter the comparison, and with \underline{what} weights.
+\medskip
+\item Let $X_{1}$ be a $(K\times1)$ vector of pre-treatment predictors for the treated unit and $X_{0}$ the $(K\times J)$ matrix of the same predictors for the donors. Choose
+\be
+W^{*}(V)=\arg\min_{W}\ (X_{1}-X_{0}W)^{'}V(X_{1}-X_{0}W)\quad\text{s.t.}\quad w_{j}\geq0,\ \ \sum_{j=1}^{J}w_{j}=1,
+\ee
+with $V$ diagonal and nonnegative: its elements price the relative importance of each predictor. AG pick $V$ so that the pre-treatment \underline{outcome} path of the treated unit is best reproduced (minimum pre-treatment MSPE).
+\medskip
+\item $w_{j}\geq0$ and $\sum_{j}w_{j}=1$ rule out extrapolation: $X_{1}$ is fit exactly only if it lies in the convex hull of $\{X_{0j}\}$. The solution is typically sparse and the weights are reported, so the comparison is transparent.
+\medskip
+\item Counterfactual and estimate, for $t>T_{0}$:
+\be
+Y_{1t}^{*}=\sum_{j=1}^{J}w_{j}^{*}Y_{jt},\qquad \widehat{\tau}_{t}=Y_{1t}-Y_{1t}^{*}.
+\ee
+\medskip
+\item DiD is the special case $w_{j}=1/J$ with a free intercept absorbing the pre-treatment level gap. Synthetic control drops that intercept and matches the pre-treatment \underline{level} instead -- a stronger requirement than parallel trends.
+\medskip
+\item Inference: permute the treatment across donors and compare the treated unit's post/pre MSPE ratio to the placebo distribution.
+\end{itemize}
+\end{frame}
+%%
+\begin{frame}[plain]{\only<1>{Basque Country vs.\ synthetic Basque Country}\only<2>{The estimated gap tracks terrorist activity}}
+\centering
+\only<1>{\includegraphics[width=0.70\linewidth]{aux/ag2003_basque_fig1}}%
+\only<2>{\includegraphics[width=0.72\linewidth]{aux/ag2003_basque_fig2}}
+\\[0.3em]
+\begin{minipage}{0.92\linewidth}
+\footnotesize
+\only<1>{$W^{*}$ puts $0.8508$ on Catalonia and $0.1492$ on Madrid, zero on every other Spanish region. ETA violence becomes large scale after 1975; the gap reaches about $12$ percent and settles near $10$ percent.}
+\only<2>{Dashed: $(Y_{1t}-Y_{1t}^{*})$ as a percentage of Basque per capita GDP (left axis). Solid: deaths from ETA actions, the proxy for terrorist activity (right axis).}
+\end{minipage}
+\end{frame}
+%%
+
 \end{document}
